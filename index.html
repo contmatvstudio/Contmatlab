@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONTMAT TV — Streaming Network</title>
+  <style>
+    :root {
+      --bg: #070709;
+      --surface: #111115;
+      --surface-2: #18181f;
+      --text: #f4f4f6;
+      --muted: #a1a1aa;
+      --crimson: #b91c1c;
+      --crimson-glow: rgba(185, 28, 28, 0.42);
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Feixe diagonal carmesim neo-noir */
+    .beam {
+      position: fixed;
+      top: -18%;
+      left: -14%;
+      width: 78vw;
+      height: 88vh;
+      background: radial-gradient(ellipse at top left, rgba(185, 28, 28, 0.34), rgba(185, 28, 28, 0.06) 45%, transparent 72%);
+      transform: rotate(-22deg);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 7, 9, 0.86);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Assinatura oficial CONTMAT TV */
+    .brand-lockup {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 4px 0;
+    }
+
+    .brand-top,
+    .brand-bottom {
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #d4d4d8;
+      font-weight: 500;
+    }
+
+    .brand-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-wordmark {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 55%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tv-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 7px;
+      border-radius: 7px;
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 0 14px var(--crimson-glow), inset 0 0 8px rgba(185, 28, 28, 0.35);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .badge-18 {
+      border: 1px solid rgba(239, 68, 68, 0.6);
+      color: #fca5a5;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+      padding: 26px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(24, 24, 31, 0.92), rgba(10, 10, 14, 0.96));
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    .hero-logo-img {
+      display: block;
+      max-width: 320px;
+      width: 100%;
+      height: auto;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      /* Troque o src abaixo pelo arquivo PNG/JPG oficial do logo quando hospedar */
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fca5a5;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 54ch;
+      margin-bottom: 22px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--crimson);
+      color: #fff;
+      box-shadow: 0 0 24px var(--crimson-glow);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    /* Mockup vertical 9:16 no hero */
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-9x16 {
+      width: min(100%, 300px);
+      aspect-ratio: 9 / 16;
+      border-radius: 28px;
+      padding: 18px;
+      background:
+        linear-gradient(180deg, rgba(7,7,9,0.22) 0%, rgba(7,7,9,0.9) 72%, #070709 100%),
+        radial-gradient(circle at 22% 18%, rgba(185, 28, 28, 0.55), #14141a 70%);
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 20px 60px rgba(185, 28, 28, 0.25);
+    }
+
+    .phone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: #e4e4e7;
+    }
+
+    .phone-bottom h2 {
+      font-size: 28px;
+      letter-spacing: 0.12em;
+      margin-bottom: 6px;
+    }
+
+    .phone-bottom p {
+      font-size: 12px;
+      color: #d4d4d8;
+      margin-bottom: 12px;
+    }
+
+    .progress {
+      height: 4px;
+      background: rgba(255,255,255,0.22);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress > span {
+      display: block;
+      width: 42%;
+      height: 100%;
+      background: #ef4444;
+    }
+
+    /* Seções e trilhos 9:16 */
+    section { margin-top: 44px; }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .section-head h3 {
+      font-size: 20px;
+      letter-spacing: 0.04em;
+    }
+
+    .section-head span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .rail {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 16px;
+    }
+
+    .card-9x16 {
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      padding: 16px;
+      background:
+        linear-gradient(180deg, rgba(7,7,9,0.15) 0%, rgba(7,7,9,0.92) 75%, #070709 100%),
+        radial-gradient(circle at 20% 15%, rgba(185, 28, 28, 0.35), var(--surface) 75%);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-9x16:hover {
+      transform: translateY(-4px);
+      border-color: rgba(239, 68, 68, 0.65);
+    }
+
+    .tag {
+      align-self: flex-start;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid var(--border);
+    }
+
+    .card-title { font-size: 18px; font-weight: 800; letter-spacing: 0.08em; }
+    .card-sub { font-size: 12px; color: var(--muted); }
+
+    /* Funil de canais */
+    .funnel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .box strong { display: block; margin-bottom: 6px; font-size: 15px; }
+    .box p { font-size: 13px; color: var(--muted); }
+
+    /* Modal */
+    dialog {
+      margin: auto;
+      width: min(92vw, 440px);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    dialog::backdrop { background: rgba(0, 0, 0, 0.78); }
+
+    .dialog-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px 44px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; }
+      .nav-links { gap: 10px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="beam" aria-hidden="true"></div>
+
+  <header>
+    <nav class="nav">
+      <div class="brand-lockup" aria-label="CONTMAT TV">
+        <span class="brand-top">A Contmat Original Studio</span>
+        <div class="brand-main">
+          <span class="brand-wordmark">CONTMAT</span>
+          <span class="tv-box">TV</span>
+        </div>
+        <span class="brand-bottom">Streaming Network</span>
+      </div>
+      <div class="nav-links">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#canais">Onde Assistir</a>
+        <span class="badge-18">18+ DRAMA • SUSPENSE • ROMANCE</span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <!-- Opcional: coloque o arquivo oficial do logo ao lado do index.html e descomente a tag abaixo -->
+        <!-- <img class="hero-logo-img" src="logo-contmat-tv-oficial.jpg" alt="Logo Oficial CONTMAT TV" /> -->
+        <div class="eyebrow">Estreia Original 9:16 • Neo-Noir</div>
+        <h1>SÉRIE DRIVER</h1>
+        <p class="lead">
+          Elas têm o destino. Ele tem a direção. Prévias editadas nas redes abertas e
+          episódios completos sem cortes no canal oficial VIP.
+        </p>
+        <div class="cta-row">
+          <button class="btn btn-primary" onclick="openModal('SÉRIE DRIVER', 'Episódios 01 e 02 (prévias) no YouTube/TikTok/Reels; Ato II e cenas estendidas no Privacy/Fanvue.')">
+            ▶ Assistir Prévia
+          </button>
+          <a class="btn btn-secondary" href="#canais">Acessar Canal VIP</a>
+        </div>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="phone-9x16">
+          <div class="phone-top">
+            <span class="brand-main" style="gap: 5px;">
+              <strong style="letter-spacing: 0.14em;">CONTMAT</strong>
+              <span class="tv-box" style="padding: 0 5px; font-size: 9px; border-radius: 5px;">TV</span>
+            </span>
+            <span>9:16</span>
+          </div>
+          <div class="phone-bottom">
+            <h2>DRIVER</h2>
+            <p>18+ DRAMA • SUSPENSE • ROMANCE</p>
+            <div class="progress"><span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo">
+      <div class="section-head">
+        <h3>Catálogo Original</h3>
+        <span>Formato nativo vertical 9:16</span>
+      </div>
+      <div class="rail">
+        <article class="card-9x16" onclick="openModal('SÉRIE DRIVER — Arco Principal', 'Estreia oficial. Prévia liberada nas redes; versão estendida e PPV no canal VIP.')">
+          <span class="tag">Em Cartaz</span>
+          <div>
+            <div class="card-title">DRIVER</div>
+            <div class="card-sub">18+ Drama • Suspense • Romance</div>
+          </div>
+        </article>
+
+        <article class="card-9x16" onclick="openModal('Arquivo Noturno (Em Breve)', 'Nova série vertical original em desenvolvimento sob o selo Contmat TV.')">
+          <span class="tag">Em Breve</span>
+          <div>
+            <div class="card-title">ARQUIVO 02</div>
+            <div class="card-sub">Original Contmat TV</div>
+          </div>
+        </article>
+
+        <article class="card-9x16" onclick="openModal('Bastidores & Cortes', 'Compilados editados para descoberta orgânica no YouTube Shorts, TikTok e Reels.')">
+          <span class="tag">Curadoria</span>
+          <div>
+            <div class="card-title">SEM CORTES</div>
+            <div class="card-sub">Funil VIP • 18+</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="canais">
+      <div class="section-head">
+        <h3>Arquitetura de Canais</h3>
+        <span>Redes abertas → Ponte → VIP</span>
+      </div>
+      <div class="funnel">
+        <div class="box">
+          <strong>Topo de Funil (Prévias)</strong>
+          <p>YouTube, TikTok, Instagram Reels e X com versões editadas, selo 18+ e etiqueta de IA.</p>
+        </div>
+        <div class="box">
+          <strong>Ponte Segura (Bio)</strong>
+          <p>Agregador neutro (Linktree, Beacons ou Carrd) para proteger as contas abertas.</p>
+        </div>
+        <div class="box">
+          <strong>VIP Brasil (Pix)</strong>
+          <p>Privacy: assinatura mensal ("Passe VIP") e conteúdos estendidos sem censura.</p>
+        </div>
+        <div class="box">
+          <strong>VIP Global (USD)</strong>
+          <p>Fanvue: catálogo internacional e entregas exclusivas para audiência global.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Obra de ficção destinada exclusivamente a maiores de 18 anos. Substitua os links do modal e dos botões pelos seus endereços oficiais antes de publicar.
+  </footer>
+
+  <dialog id="previewModal">
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc" style="color: var(--muted); margin-top: 8px; font-size: 14px;"></p>
+    <div class="dialog-actions">
+      <a id="modalLink" class="btn btn-primary" href="#canais" onclick="closeModal()">Ir para Canais</a>
+      <button class="btn btn-secondary" onclick="closeModal()">Fechar</button>
+    </div>
+  </dialog>
+
+  <script>
+    const dialog = document.getElementById('previewModal');
+    function openModal(title, desc) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDesc').textContent = desc;
+      dialog.showModal();
+    }
+    function closeModal() {
+      dialog.close();
+    }
+  </script>
+</body>
+</html>
