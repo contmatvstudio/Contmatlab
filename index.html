@@ -1,18 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head> 
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CONTMAT TV — Streaming Network</title>
-  <style> 
-    .brand-logo-img {
-  display: block;
-  height: 44px;
-  width: auto;
-  max-width: 210px;
-  object-fit: contain;
-}
-
+  <style>
     :root {
       --bg: #070709;
       --surface: #111115;
@@ -26,7 +18,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {ţ
+    body {
       background: var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
@@ -71,30 +63,22 @@
       align-items: flex-start;
       gap: 3px;
       padding: 4px 0;
+      text-decoration: none;
     }
 
-    .brand-top,
-    .brand-bottom {
-      font-size: 9px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: #d4d4d8;
-      font-weight: 500;
+    .brand-logo-img {
+      display: block;
+      height: 44px;
+      width: auto;
+      max-width: 210px;
+      object-fit: contain;
+      border-radius: 6px;
     }
 
     .brand-main {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-    }
-
-    .brand-wordmark {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 55%, #a1a1aa 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
     }
 
     .tv-box {
@@ -224,7 +208,7 @@
       padding: 18px;
       background:
         linear-gradient(180deg, rgba(7,7,9,0.22) 0%, rgba(7,7,9,0.9) 72%, #070709 100%),
-        url("1000026207_2.jpeg") center / cover no-repeat,
+        url("1000026207_4.jpg") center / cover no-repeat,
         radial-gradient(circle at 22% 18%, rgba(185, 28, 28, 0.55), #14141a 70%);
       border: 2px solid rgba(255, 255, 255, 0.18);
       display: flex;
@@ -312,25 +296,25 @@
     .card-driver {
       background-image:
         linear-gradient(180deg, rgba(7,7,9,0.18) 0%, rgba(7,7,9,0.92) 78%, #070709 100%),
-        url("1000026207_2.jpeg");
+        url("1000026207_4.jpg");
     }
 
     .card-arquivo {
       background-image:
         linear-gradient(180deg, rgba(7,7,9,0.18) 0%, rgba(7,7,9,0.92) 78%, #070709 100%),
-        url("1000026223_2.jpeg");
+        url("1000026223_4.jpg");
     }
 
     .card-sem-cortes {
       background-image:
         linear-gradient(180deg, rgba(7,7,9,0.18) 0%, rgba(7,7,9,0.92) 78%, #070709 100%),
-        url("1000026224_2.jpeg");
+        url("1000026224_4.jpg");
     }
 
     .card-bastidores {
       background-image:
         linear-gradient(180deg, rgba(7,7,9,0.18) 0%, rgba(7,7,9,0.92) 78%, #070709 100%),
-        url("1000026205_2.jpeg");
+        url("1000026205_4.jpg");
     }
 
     .card-9x16:hover {
@@ -407,14 +391,13 @@
 
   <header>
     <nav class="nav">
-      <div class="brand-lockup" aria-label="CONTMAT TV">
-        <span class="brand-top">A Contmat Original Studio</span>
-        <div class="brand-main">
-          <span class="brand-wordmark">CONTMAT</span>
-          <span class="tv-box">TV</span>
-        </div>
-        <span class="brand-bottom">Streaming Network</span>
-      </div>
+      <a class="brand-lockup" href="#" aria-label="CONTMAT TV">
+        <img
+          class="brand-logo-img"
+          src="1000025845_3.jpg"
+          alt="Logo Oficial CONTMAT TV"
+        />
+      </a>
       <div class="nav-links">
         <a href="#catalogo">Catálogo</a>
         <a href="#canais">Onde Assistir</a>
@@ -550,3 +533,4 @@
   </script>
 </body>
 </html>
+
