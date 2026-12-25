@@ -26,7 +26,6 @@
       overflow-x: hidden;
     }
 
-    /* Feixe diagonal carmesim neo-noir */
     .beam {
       position: fixed;
       top: -18%;
@@ -58,7 +57,6 @@
       gap: 16px;
     }
 
-    /* Assinatura oficial CONTMAT TV */
     .brand-lockup {
       display: inline-flex;
       flex-direction: column;
@@ -137,7 +135,6 @@
       padding: 28px 20px 72px;
     }
 
-    /* Hero */
     .hero {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
@@ -148,16 +145,6 @@
       background: linear-gradient(135deg, rgba(24, 24, 31, 0.92), rgba(10, 10, 14, 0.96));
       border: 1px solid var(--border);
       box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
-    }
-
-    .hero-logo-img {
-      display: block;
-      max-width: 320px;
-      width: 100%;
-      height: auto;
-      margin-bottom: 14px;
-      border-radius: 10px;
-      /* Troque o src abaixo pelo arquivo PNG/JPG oficial do logo quando hospedar */
     }
 
     .eyebrow {
@@ -217,7 +204,6 @@
       border-color: var(--border);
     }
 
-    /* Mockup vertical 9:16 no hero */
     .phone-wrap {
       display: flex;
       justify-content: center;
@@ -230,6 +216,7 @@
       padding: 18px;
       background:
         linear-gradient(180deg, rgba(7,7,9,0.22) 0%, rgba(7,7,9,0.9) 72%, #070709 100%),
+        url("1000026207_2.jpg") center / cover no-repeat,
         radial-gradient(circle at 22% 18%, rgba(185, 28, 28, 0.55), #14141a 70%);
       border: 2px solid rgba(255, 255, 255, 0.18);
       display: flex;
@@ -273,7 +260,6 @@
       background: #ef4444;
     }
 
-    /* Seções e trilhos 9:16 */
     section { margin-top: 44px; }
 
     .section-head {
@@ -303,15 +289,40 @@
       aspect-ratio: 9 / 16;
       border-radius: 16px;
       padding: 16px;
-      background:
-        linear-gradient(180deg, rgba(7,7,9,0.15) 0%, rgba(7,7,9,0.92) 75%, #070709 100%),
-        radial-gradient(circle at 20% 15%, rgba(185, 28, 28, 0.35), var(--surface) 75%);
+      background-color: var(--surface);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
       transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-driver {
+      background-image:
+        linear-gradient(180deg, rgba(7,7,9,0.18) 0%, rgba(7,7,9,0.92) 78%, #070709 100%),
+        url("1000026207_2.jpg");
+    }
+
+    .card-arquivo {
+      background-image:
+        linear-gradient(180deg, rgba(7,7,9,0.18) 0%, rgba(7,7,9,0.92) 78%, #070709 100%),
+        url("1000026223_2.jpg");
+    }
+
+    .card-sem-cortes {
+      background-image:
+        linear-gradient(180deg, rgba(7,7,9,0.18) 0%, rgba(7,7,9,0.92) 78%, #070709 100%),
+        url("1000026224_2.jpg");
+    }
+
+    .card-bastidores {
+      background-image:
+        linear-gradient(180deg, rgba(7,7,9,0.18) 0%, rgba(7,7,9,0.92) 78%, #070709 100%),
+        url("1000026205_2.jpg");
     }
 
     .card-9x16:hover {
@@ -334,7 +345,6 @@
     .card-title { font-size: 18px; font-weight: 800; letter-spacing: 0.08em; }
     .card-sub { font-size: 12px; color: var(--muted); }
 
-    /* Funil de canais */
     .funnel {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -351,7 +361,6 @@
     .box strong { display: block; margin-bottom: 6px; font-size: 15px; }
     .box p { font-size: 13px; color: var(--muted); }
 
-    /* Modal */
     dialog {
       margin: auto;
       width: min(92vw, 440px);
@@ -409,8 +418,6 @@
   <main>
     <section class="hero">
       <div>
-        <!-- Opcional: coloque o arquivo oficial do logo ao lado do index.html e descomente a tag abaixo -->
-        <!-- <img class="hero-logo-img" src="logo-contmat-tv-oficial.jpg" alt="Logo Oficial CONTMAT TV" /> -->
         <div class="eyebrow">Estreia Original 9:16 • Neo-Noir</div>
         <h1>SÉRIE DRIVER</h1>
         <p class="lead">
@@ -418,7 +425,7 @@
           episódios completos sem cortes no canal oficial VIP.
         </p>
         <div class="cta-row">
-          <button class="btn btn-primary" onclick="openModal('SÉRIE DRIVER', 'Episódios 01 e 02 (prévias) no YouTube/TikTok/Reels; Ato II e cenas estendidas no Privacy/Fanvue.')">
+          <button type="button" class="btn btn-primary" onclick="openModal('SÉRIE DRIVER', 'Episódios 01 e 02 (prévias) no YouTube/TikTok/Reels; Ato II e cenas estendidas no Privacy/Fanvue.')">
             ▶ Assistir Prévia
           </button>
           <a class="btn btn-secondary" href="#canais">Acessar Canal VIP</a>
@@ -449,7 +456,7 @@
         <span>Formato nativo vertical 9:16</span>
       </div>
       <div class="rail">
-        <article class="card-9x16" onclick="openModal('SÉRIE DRIVER — Arco Principal', 'Estreia oficial. Prévia liberada nas redes; versão estendida e PPV no canal VIP.')">
+        <article class="card-9x16 card-driver" onclick="openModal('SÉRIE DRIVER — Arco Principal', 'Estreia oficial. Prévia liberada nas redes; versão estendida e PPV no canal VIP.')">
           <span class="tag">Em Cartaz</span>
           <div>
             <div class="card-title">DRIVER</div>
@@ -457,7 +464,7 @@
           </div>
         </article>
 
-        <article class="card-9x16" onclick="openModal('Arquivo Noturno (Em Breve)', 'Nova série vertical original em desenvolvimento sob o selo Contmat TV.')">
+        <article class="card-9x16 card-arquivo" onclick="openModal('Arquivo Noturno (Em Breve)', 'Nova série vertical original em desenvolvimento sob o selo Contmat TV.')">
           <span class="tag">Em Breve</span>
           <div>
             <div class="card-title">ARQUIVO 02</div>
@@ -465,11 +472,19 @@
           </div>
         </article>
 
-        <article class="card-9x16" onclick="openModal('Bastidores & Cortes', 'Compilados editados para descoberta orgânica no YouTube Shorts, TikTok e Reels.')">
-          <span class="tag">Curadoria</span>
+        <article class="card-9x16 card-sem-cortes" onclick="openModal('Sem Cortes — VIP', 'Ato II e cenas estendidas sem cortes no canal oficial VIP.')">
+          <span class="tag">VIP</span>
           <div>
             <div class="card-title">SEM CORTES</div>
             <div class="card-sub">Funil VIP • 18+</div>
+          </div>
+        </article>
+
+        <article class="card-9x16 card-bastidores" onclick="openModal('Bastidores & Cortes', 'Compilados editados para descoberta orgânica no YouTube Shorts, TikTok e Reels.')">
+          <span class="tag">Curadoria</span>
+          <div>
+            <div class="card-title">BASTIDORES</div>
+            <div class="card-sub">Making Of • 9:16</div>
           </div>
         </article>
       </div>
@@ -510,7 +525,7 @@
     <p id="modalDesc" style="color: var(--muted); margin-top: 8px; font-size: 14px;"></p>
     <div class="dialog-actions">
       <a id="modalLink" class="btn btn-primary" href="#canais" onclick="closeModal()">Ir para Canais</a>
-      <button class="btn btn-secondary" onclick="closeModal()">Fechar</button>
+      <button type="button" class="btn btn-secondary" onclick="closeModal()">Fechar</button>
     </div>
   </dialog>
 
